@@ -314,7 +314,7 @@ function App() {
           Feel free to contact me.
         </p>
 
-        <a href="mailto:kenaatinaaf219@gmail.com" className="primary-btn">
+        <a href="mailto:kenaatinaf7@gmail.com" className="primary-btn">
           Send Me an Email
         </a>
 
