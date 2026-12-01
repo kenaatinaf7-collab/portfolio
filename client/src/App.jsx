@@ -78,6 +78,52 @@ function App() {
 
   const typed = useTyping(roles);
 
+  // Skills filter
+  const categories = ["All", ...new Set(skills.map((s) => s.category))];
+  const [filter, setFilter] = useState("All");
+  const filteredSkills =
+    filter === "All" ? skills : skills.filter((s) => s.category === filter);
+
+  // Active nav link (scroll spy)
+  const [active, setActive] = useState("home");
+  const navItems = [
+    { id: "home", label: "Home" },
+    { id: "about", label: "About" },
+    { id: "skills", label: "Skills" },
+    { id: "projects", label: "Projects" },
+    { id: "contact", label: "Contact" }
+  ];
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) setActive(entry.target.id);
+        });
+      },
+      { rootMargin: "-45% 0px -50% 0px" }
+    );
+    navItems.forEach(({ id }) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+    return () => observer.disconnect();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // Contact form (opens the visitor's email app with the message filled in)
+  const [form, setForm] = useState({ name: "", email: "", message: "" });
+  const handleChange = (e) =>
+    setForm({ ...form, [e.target.name]: e.target.value });
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    const subject = `Portfolio message from ${form.name}`;
+    const body = `${form.message}\n\nFrom: ${form.name} (${form.email})`;
+    window.location.href = `mailto:kenaatinaf7@gmail.com?subject=${encodeURIComponent(
+      subject
+    )}&body=${encodeURIComponent(body)}`;
+  };
+
   const [theme, setTheme] = useState(() => {
     try {
       return localStorage.getItem("theme") || "dark";
@@ -144,11 +190,16 @@ function App() {
         </a>
 
         <div className={`nav-links ${menuOpen ? "open" : ""}`}>
-          <a href="#home" onClick={closeMenu}>Home</a>
-          <a href="#about" onClick={closeMenu}>About</a>
-          <a href="#skills" onClick={closeMenu}>Skills</a>
-          <a href="#projects" onClick={closeMenu}>Projects</a>
-          <a href="#contact" onClick={closeMenu}>Contact</a>
+          {navItems.map((item) => (
+            <a
+              key={item.id}
+              href={`#${item.id}`}
+              className={active === item.id ? "active" : ""}
+              onClick={closeMenu}
+            >
+              {item.label}
+            </a>
+          ))}
         </div>
 
         <div className="nav-actions">
@@ -206,6 +257,18 @@ function App() {
           <div className="hero-buttons">
             <a href="#projects" className="primary-btn">Explore My Work</a>
             <a href="#contact" className="secondary-btn">Contact Me</a>
+            <a
+              href="/Atinaf_Kena_CV.pdf"
+              download
+              className="secondary-btn"
+            >
+              Download CV ⬇
+            </a>
+          </div>
+
+          <div className="status-badge">
+            <span className="status-dot" />
+            Open to a software development internship
           </div>
 
           <div className="stats">
@@ -237,6 +300,15 @@ function App() {
           improve my programming skills and gain professional
           experience through a software development internship.
         </p>
+
+        <div className="edu-card">
+          <div className="edu-icon">🎓</div>
+          <div>
+            <h3>Bule Hora University</h3>
+            <p>BSc in Computer Science and Engineering</p>
+            <span>Fourth-year student</span>
+          </div>
+        </div>
       </section>
 
       {/* SKILLS SECTION */}
@@ -254,10 +326,22 @@ function App() {
           </p>
         </div>
 
+        <div className="filter-tabs">
+          {categories.map((cat) => (
+            <button
+              key={cat}
+              className={`filter-btn ${filter === cat ? "active" : ""}`}
+              onClick={() => setFilter(cat)}
+            >
+              {cat}
+            </button>
+          ))}
+        </div>
+
         <div className="skills-grid">
-          {skills.map((skill, index) => (
+          {filteredSkills.map((skill, index) => (
             <div
-              className="skill-card reveal"
+              className="skill-card pop"
               key={skill.name}
               style={{ transitionDelay: `${(index % 3) * 80}ms` }}
             >
@@ -298,6 +382,15 @@ function App() {
               <p>{project.description}</p>
 
               <span className="project-tech">{project.tech}</span>
+
+              <a
+                href="https://github.com/kenaatinaf7-collab"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="project-link"
+              >
+                View on GitHub ↗
+              </a>
             </div>
           ))}
         </div>
@@ -317,6 +410,38 @@ function App() {
         <a href="mailto:kenaatinaf7@gmail.com" className="primary-btn">
           Send Me an Email
         </a>
+
+        <form className="contact-form" onSubmit={handleSubmit}>
+          <div className="form-row">
+            <input
+              type="text"
+              name="name"
+              placeholder="Your name"
+              value={form.name}
+              onChange={handleChange}
+              required
+            />
+            <input
+              type="email"
+              name="email"
+              placeholder="Your email"
+              value={form.email}
+              onChange={handleChange}
+              required
+            />
+          </div>
+          <textarea
+            name="message"
+            rows="5"
+            placeholder="Your message"
+            value={form.message}
+            onChange={handleChange}
+            required
+          />
+          <button type="submit" className="primary-btn">
+            Send Message
+          </button>
+        </form>
 
         <div className="social-links">
           <a
