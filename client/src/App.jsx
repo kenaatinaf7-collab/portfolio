@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import "./App.css";
 
-const roles = ["Web Developer", "Computer Science and Engineering Student", "Problem Solver"];
+const roles = ["Web Developer", "Computer Science Student", "Problem Solver"];
 
 function useTyping(words) {
   const [text, setText] = useState("");
@@ -53,7 +53,7 @@ function App() {
     {
       title: "Online Job Portal",
       description: "A platform designed to connect job seekers with employers and simplify the job application process.",
-      tech: "React • Node.js • MongoDB",
+      tech: "PHP • MySQL • JavaScript",
       number: "01"
     },
     {
