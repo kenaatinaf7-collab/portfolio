@@ -314,13 +314,13 @@ function App() {
           Feel free to contact me.
         </p>
 
-        <a href="mailto:YOUR_EMAIL@gmail.com" className="primary-btn">
+        <a href="mailto:kenaatinaaf219@gmail.com" className="primary-btn">
           Send Me an Email
         </a>
 
         <div className="social-links">
           <a
-            href="https://github.com/YOUR_GITHUB_USERNAME"
+            href="https://github.com/kenaatinaf7-collab"
             target="_blank"
             rel="noopener noreferrer"
             className="social-link"
@@ -329,7 +329,7 @@ function App() {
           </a>
 
           <a
-            href="https://www.linkedin.com/in/YOUR_LINKEDIN_USERNAME"
+            href="https://www.linkedin.com/in/atinaf-kena-1228123b"
             target="_blank"
             rel="noopener noreferrer"
             className="social-link"
@@ -338,7 +338,7 @@ function App() {
           </a>
 
           <a
-            href="https://www.instagram.com/YOUR_INSTAGRAM_USERNAME"
+            href="https://www.instagram.com/atinak"
             target="_blank"
             rel="noopener noreferrer"
             className="social-link"
